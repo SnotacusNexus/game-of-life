@@ -69,19 +69,23 @@ class Dropdown:
         self._open = not self._open
 
     def _select(self, idx):
-        self._open = False
+        # Keep dropdown open so user can pick another pattern right away
         self.callback(idx)
 
     def handle_event(self, event):
-        self.button.handle_event(event)
+        consumed = False
+        if self.button.handle_event(event):
+            consumed = True
         if self._open:
             for btn in self._item_buttons:
-                btn.handle_event(event)
+                if btn.handle_event(event):
+                    consumed = True
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 # Close if clicked outside dropdown area
                 if not self.button.rect.collidepoint(event.pos) and \
                    not any(b.rect.collidepoint(event.pos) for b in self._item_buttons):
                     self._open = False
+        return consumed
 
     def draw(self, surface):
         self.button.draw(surface)
@@ -113,10 +117,14 @@ class MenuBar:
         self.dropdowns = dropdowns or []
 
     def handle_event(self, event):
+        consumed = False
         for btn in self.buttons:
-            btn.handle_event(event)
+            if btn.handle_event(event):
+                consumed = True
         for dd in self.dropdowns:
-            dd.handle_event(event)
+            if dd.handle_event(event):
+                consumed = True
+        return consumed
 
     def draw(self, surface):
         # Menu bar background

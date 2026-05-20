@@ -201,7 +201,8 @@ class GameOfLife:
             return
         name = patterns[idx]
         self.pattern_mode = name
-        self._set_message(f"Click grid to place: {name}")
+        self._pattern_dd.set_text(f"▶ {name}")
+        self._set_message(f"Click grid to place: {name}  [ESC to cancel]")
 
     def _quit(self):
         pygame.quit()
@@ -254,11 +255,14 @@ class GameOfLife:
                     self.dialog = None
                 continue
 
-            # Menu events
-            self.menu_bar.handle_event(event)
+            # Menu events — track if menu consumed the click
+            menu_consumed = self.menu_bar.handle_event(event)
 
             # Pattern placement mode
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.pattern_mode:
+                if menu_consumed:
+                    # Click was on a menu button/dropdown item, not placing a pattern
+                    continue
                 cell = self._cell_at_pos(event.pos)
                 if cell:
                     r, c = cell
@@ -273,7 +277,7 @@ class GameOfLife:
                                 if pattern[pr, pc]:
                                     self.grid.set_cell(r_start + pr, c_start + pc, 1)
                         self._set_message(f"Placed: {self.pattern_mode}")
-                    self.pattern_mode = None
+                    # Stay in pattern placement mode — click again to keep placing
                 continue
 
             # Mouse: toggle cells (only when paused)
@@ -330,6 +334,7 @@ class GameOfLife:
                 elif event.key == pygame.K_ESCAPE:
                     if self.pattern_mode:
                         self.pattern_mode = None
+                        self._pattern_dd.set_text("Patterns ▼")
                         self._set_message("Pattern placement cancelled")
                 elif event.key == pygame.K_l and pygame.key.get_mods() & pygame.KMOD_CTRL:
                     self._load_file()

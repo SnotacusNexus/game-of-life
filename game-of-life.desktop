@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Game of Life
+Comment=Conway's Game of Life — cellular automaton simulation
+Exec=/home/snotacus/game-of-life/run.sh
+Icon=/home/snotacus/game-of-life/icon.png
+Terminal=false
+Categories=Game;Simulation;Education;
+Keywords=conway;game of life;cellular automaton;simulation
+StartupNotify=true

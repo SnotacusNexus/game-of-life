@@ -46,7 +46,7 @@ if command -v appimagetool &>/dev/null; then
     mkdir -p dist/$APP.AppDir
     cp dist/$APP dist/$APP.AppDir/AppRun
     cp icon.png dist/$APP.AppDir/
-    cat > dist/$APP.AppDir/*.desktop << EOFDESK
+    cat > "dist/$APP.AppDir/$APP.desktop" << EOFDESK
 [Desktop Entry]
 Type=Application
 Name=Game of Life

@@ -17,6 +17,7 @@ install:
 	cp "$(PROJECT)/$(PACKAGE).desktop" "$(DESKTOP)"
 	cp "$(PROJECT)/icon.png" "$(ICON_DST)"
 	sed -i 's|Icon=.*|Icon=$(ICON_DST)|' "$(DESKTOP)"
+	sed -i 's|Exec=.*|Exec=$(HOME)/.local/bin/$(PACKAGE)|' "$(DESKTOP)"
 	@echo "==> Done.  Run 'game-of-life' or search your launcher."
 
 # ── Uninstall ─────────────────────────────────────────────────────

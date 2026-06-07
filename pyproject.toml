@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-of-life"
+version = "1.0.0"
+description = "Conway's Game of Life — cellular automaton simulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["game of life", "conway", "cellular automaton", "simulation"]
+
+dependencies = [
+    "numpy>=2.0",
+    "pygame>=2.5",
+]
+
+[project.scripts]
+game-of-life = "main:main"
+
+[tool.setuptools]
+py-modules = [
+    "config", "dialog", "file_handler", "game",
+    "grid", "main", "menu", "patterns",
+]

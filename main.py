@@ -3,5 +3,10 @@
 
 from game import GameOfLife
 
-if __name__ == '__main__':
+
+def main():
     GameOfLife().run()
+
+
+if __name__ == '__main__':
+    main()
